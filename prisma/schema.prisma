@@ -312,3 +312,21 @@ model UserProgress {
   @@index([userId, completedAt])
   @@index([chapterId])
 }
+
+enum VisitorKind {
+  ADMIN
+  USER
+  GUEST
+}
+
+// One row per page view, recorded by POST /api/visit (see features/visits).
+// userId is set for logged-in visitors; no FK, so visits are just logs and are
+// never blocked by or deleted with a User.
+model SiteVisit {
+  id        String      @id @default(cuid())
+  kind      VisitorKind
+  userId    String?
+  createdAt DateTime    @default(now())
+
+  @@index([kind, createdAt])
+}

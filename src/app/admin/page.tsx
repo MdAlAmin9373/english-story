@@ -7,6 +7,7 @@ import { StatusBadge } from "@/features/admin/components/StatusBadge";
 import { getAdminStories } from "@/features/admin/queries";
 import { requireAdmin } from "@/features/auth/session";
 import { genreLabel, levelLabel, toBnDigits } from "@/features/stories/labels";
+import { VisitStats } from "@/features/visits/components/VisitStats";
 
 export default function AdminHomePage() {
   return (
@@ -17,6 +18,9 @@ export default function AdminHomePage() {
           + নতুন গল্প
         </Link>
       </div>
+      <Suspense fallback={<p className="text-ink-muted">লোড হচ্ছে…</p>}>
+        <VisitStats />
+      </Suspense>
       <Suspense fallback={<p className="text-ink-muted">লোড হচ্ছে…</p>}>
         <AdminStoryList />
       </Suspense>
