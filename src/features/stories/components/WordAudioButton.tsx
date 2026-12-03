@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 function slugifyWord(word: string): string {
   return word
@@ -12,39 +12,43 @@ function slugifyWord(word: string): string {
     .replace(/^-|-$/g, "");
 }
 
+// Plays /audio/words/<slug>.mp3 directly. play() is called inside the click handler
+// (no fetch/blob step first), which Chrome needs to allow sound.
 export function WordAudioButton({ word }: { word: string }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [failed, setFailed] = useState(false);
 
-    async function play() {
-    const src = `/audio/words/${slugifyWord(word)}.mp3`;
+  const slug = slugifyWord(word);
+  const src = `/audio/words/${slug}.mp3`;
 
-    try {
-      const response = await fetch(src);
-      if (!response.ok) throw new Error("File not found");
+  function play() {
+    if (!slug) return;
 
-      // ১. ফাইলটিকে ডাউনলোড করা
-      const blob = await response.blob();
-      
-      // ২. 🔴 জোরপূর্বক MIME টাইপ 'audio/mpeg' সেট করা (Vercel-এর হেডার ইস্যু বাইপাস করতে)
-      const audioBlob = new Blob([blob], { type: "audio/mpeg" });
-      
-      // ৩. লোকাল URL তৈরি ও প্লে করা
-      const localUrl = URL.createObjectURL(audioBlob);
-      const audio = new Audio(localUrl);
-      
-      await audio.play();
-      
-      audio.onended = () => URL.revokeObjectURL(localUrl);
-    } catch (err) {
-      console.error("Audio Error:", err);
+    let audio = audioRef.current;
+    if (!audio || !audio.src.endsWith(src)) {
+      audio = new Audio(src);
+      audio.preload = "auto";
+      audioRef.current = audio;
     }
+
+    setFailed(false);
+    audio.currentTime = 0;
+    audio.play().catch((err: unknown) => {
+      console.error("Audio Error:", err);
+      setFailed(true);
+    });
   }
+
+  const label = failed
+    ? `অডিও চালানো যায়নি: ${word}`
+    : `Play pronunciation for ${word}`;
+
   return (
     <button
       type="button"
       onClick={play}
-      aria-label={`Play pronunciation for ${word}`}
-      title={`Play pronunciation for ${word}`}
+      aria-label={label}
+      title={label}
       className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-ink-muted transition-colors hover:text-accent"
     >
       <svg
