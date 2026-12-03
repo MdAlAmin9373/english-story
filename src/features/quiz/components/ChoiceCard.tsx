@@ -24,7 +24,7 @@ export function ChoiceCard({
   hint: string | null; // only when this reader already revealed it
   solved: SolvedQuestion | null;
 }) {
-  const { chosen, result, error, pending, choose } = useAnswer(questionId, solved);
+  const { chosen, result, error, pending, everSolved, choose, reset } = useAnswer(questionId, solved);
 
   return (
     <article className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
@@ -40,7 +40,7 @@ export function ChoiceCard({
         id={questionId}
         hasHint={hasHint}
         initialHint={hint}
-        solved={result?.correct === true}
+        solved={everSolved}
       />
       <OptionList
         options={options}
@@ -55,6 +55,15 @@ export function ChoiceCard({
         error={error}
         pending={pending}
       />
+      {result?.correct === true && (
+        <button
+          type="button"
+          onClick={reset}
+          className="self-start min-h-11 rounded-lg border border-line-strong px-4 py-2 text-ink hover:border-accent"
+        >
+          আবার চেষ্টা করুন
+        </button>
+      )}
     </article>
   );
 }

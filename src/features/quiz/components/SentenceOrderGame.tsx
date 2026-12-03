@@ -55,6 +55,9 @@ export function SentenceOrderGame({
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const { markTask } = useQuizProgress();
+  // Stays true after the first correct answer, even across a reset, so the hint panel keeps
+  // hiding the penalty note (the points are already locked).
+  const [everSolved, setEverSolved] = useState(solved !== null);
 
   const answerRef = useRef<HTMLDivElement>(null);
   const bankRef = useRef<HTMLDivElement>(null);
@@ -141,11 +144,20 @@ export function SentenceOrderGame({
         setError(res.error);
       } else if (res.correct) {
         setResult({ correct: true, points: res.points, restored: false });
+        setEverSolved(true);
         markTask(taskId, res.points);
       } else {
         setResult({ correct: false, attempt: res.attempt });
       }
     });
+  }
+
+  // Clear a solved answer to re-practise. Stored points stay from the first correct attempt.
+  function reset() {
+    if (pending) return;
+    setPlaced([]);
+    setResult(null);
+    setError(null);
   }
 
   function chip(index: number, zone: Zone) {
@@ -193,7 +205,7 @@ export function SentenceOrderGame({
         <p className="text-ink">{promptBn}</p>
       </header>
 
-      <HintPanel kind="task" id={taskId} hasHint={hasHint} initialHint={hint} solved={isSolved} />
+      <HintPanel kind="task" id={taskId} hasHint={hasHint} initialHint={hint} solved={everSolved} />
 
       <div
         ref={answerRef}
@@ -229,6 +241,16 @@ export function SentenceOrderGame({
             সব সরান
           </button>
         </div>
+      )}
+
+      {isSolved && (
+        <button
+          type="button"
+          onClick={reset}
+          className="self-start min-h-11 rounded-lg border border-line-strong px-4 py-2 text-ink hover:border-accent"
+        >
+          আবার চেষ্টা করুন
+        </button>
       )}
 
       <AnswerFeedback

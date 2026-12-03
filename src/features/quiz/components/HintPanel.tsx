@@ -13,7 +13,8 @@ const MSG = {
 
 // The hint text is not on the page until the reader asks for it: the server action records
 // the use (points capped at 1) and only then returns the text. After a reload, a hint this
-// reader already opened arrives as initialHint.
+// reader already opened arrives as initialHint. The button also stays available after a
+// correct answer, so the explanation can be read without a points penalty.
 export function HintPanel({
   kind,
   id,
@@ -25,6 +26,7 @@ export function HintPanel({
   id: string;
   hasHint: boolean;
   initialHint: string | null;
+  // Already solved (at least once): the hint is free, so the penalty note is hidden.
   solved: boolean;
 }) {
   const [hint, setHint] = useState(initialHint);
@@ -48,7 +50,7 @@ export function HintPanel({
 
   return (
     <div className="flex flex-col gap-2">
-      {!hint && !solved && (
+      {!hint && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <button
             type="button"
@@ -58,7 +60,7 @@ export function HintPanel({
           >
             {pending ? MSG.loading : MSG.button}
           </button>
-          <p className="text-sm text-ink-muted">{MSG.penalty}</p>
+          {!solved && <p className="text-sm text-ink-muted">{MSG.penalty}</p>}
         </div>
       )}
       {/* Always mounted, so the box (or an error) is announced when it appears. */}

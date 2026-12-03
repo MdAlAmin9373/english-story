@@ -84,7 +84,7 @@ describe("server-rendered chapter quiz", () => {
     expect(out).toContain("ইঙ্গিত দেখলে এই প্রশ্নে সর্বোচ্চ ১ নম্বর পাবেন।");
   });
 
-  test("solved without a hint record: neither button nor text", async () => {
+  test("solved without a hint record: the button stays without the penalty note, no hint text", async () => {
     const out = await html(
       status({
         solvedQuestions: { q1: 5 },
@@ -93,7 +93,8 @@ describe("server-rendered chapter quiz", () => {
       }),
     );
     expect(out).not.toContain("SECRET_");
-    expect(out).not.toContain(BUTTON);
+    expect(count(out, BUTTON)).toBe(2); // q1 and t1 still offer their hint, now free
+    expect(out).not.toContain("ইঙ্গিত দেখলে এই প্রশ্নে সর্বোচ্চ ১ নম্বর পাবেন।");
   });
 
   test("revealed by this user: the hint is shown again after a reload", async () => {

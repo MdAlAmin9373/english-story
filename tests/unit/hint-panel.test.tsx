@@ -37,10 +37,11 @@ describe("HintPanel", () => {
     expect(screen.queryByRole("note")).toBeNull();
   });
 
-  test("solved and never revealed: no button", () => {
+  test("solved and never revealed: the button stays, no penalty note", () => {
     renderPanel({ solved: true });
-    expect(button()).toBeNull();
+    expect(button()?.textContent).toBe(BUTTON);
     expect(screen.queryByText(PENALTY)).toBeNull();
+    expect(screen.queryByRole("note")).toBeNull();
   });
 
   test("click: loading state, then the hint in a live note with line breaks", async () => {

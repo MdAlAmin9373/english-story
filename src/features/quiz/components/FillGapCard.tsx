@@ -26,7 +26,7 @@ export function FillGapCard({
   hint: string | null; // only when this reader already revealed it
   solved: SolvedQuestion | null;
 }) {
-  const { chosen, result, error, pending, choose } = useAnswer(questionId, solved);
+  const { chosen, result, error, pending, everSolved, choose, reset } = useAnswer(questionId, solved);
   const [before, ...rest] = promptEn.split(BLANK);
   const after = rest.join(BLANK);
   const filled = result?.correct
@@ -57,7 +57,7 @@ export function FillGapCard({
         id={questionId}
         hasHint={hasHint}
         initialHint={hint}
-        solved={result?.correct === true}
+        solved={everSolved}
       />
       <OptionList
         options={options}
@@ -72,6 +72,15 @@ export function FillGapCard({
         error={error}
         pending={pending}
       />
+      {result?.correct === true && (
+        <button
+          type="button"
+          onClick={reset}
+          className="self-start min-h-11 rounded-lg border border-line-strong px-4 py-2 text-ink hover:border-accent"
+        >
+          আবার চেষ্টা করুন
+        </button>
+      )}
     </article>
   );
 }
