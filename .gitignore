@@ -42,3 +42,6 @@ yarn-error.log*
 next-env.d.ts
 .claude/settings.local.json
 .aider*
+
+# Output of scripts/extract-words.mjs
+words.json
