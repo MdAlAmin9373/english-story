@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function slugifyWord(word: string): string {
   return word
@@ -12,17 +12,52 @@ function slugifyWord(word: string): string {
     .replace(/^-|-$/g, "");
 }
 
-// Plays /audio/words/<slug>.mp3 directly. play() is called inside the click handler
-// (no fetch/blob step first), which Chrome needs to allow sound.
+// Reads the word with the browser's own voice (en-US). Used when there is no MP3.
+function speakWithBrowser(text: string): boolean {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  const synth = window.speechSynthesis;
+  synth.cancel(); // Chrome can get stuck on a previous utterance
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  const voices = synth.getVoices();
+  const voice =
+    voices.find((v) => v.lang === "en-US") ?? voices.find((v) => v.lang.startsWith("en"));
+  if (voice) utterance.voice = voice;
+  synth.speak(utterance);
+  return true;
+}
+
+// Plays /audio/words/<slug>.mp3 if it exists; otherwise falls back to the browser voice,
+// so the button is never silent for words that have no recorded file yet.
 export function WordAudioButton({ word }: { word: string }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const missingRef = useRef(false); // this word has no MP3: skip straight to the voice
   const [failed, setFailed] = useState(false);
 
   const slug = slugifyWord(word);
   const src = `/audio/words/${slug}.mp3`;
 
+  // Chrome loads its voice list late; ask once so it is ready by the first click.
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    synth.getVoices();
+    const onChange = () => synth.getVoices();
+    synth.addEventListener("voiceschanged", onChange);
+    return () => synth.removeEventListener("voiceschanged", onChange);
+  }, []);
+
+  function fallback() {
+    if (!speakWithBrowser(word)) setFailed(true);
+  }
+
   function play() {
-    if (!slug) return;
+    setFailed(false);
+
+    if (!slug || missingRef.current) {
+      fallback();
+      return;
+    }
 
     let audio = audioRef.current;
     if (!audio || !audio.src.endsWith(src)) {
@@ -31,11 +66,11 @@ export function WordAudioButton({ word }: { word: string }) {
       audioRef.current = audio;
     }
 
-    setFailed(false);
     audio.currentTime = 0;
     audio.play().catch((err: unknown) => {
-      console.error("Audio Error:", err);
-      setFailed(true);
+      console.warn("Word audio file not playable, using browser voice:", src, err);
+      missingRef.current = true;
+      fallback();
     });
   }
 
