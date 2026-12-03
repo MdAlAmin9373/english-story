@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { getAudioSpeed } from "@/features/audio/speed";
 
 function slugifyWord(word: string): string {
   return word
@@ -16,7 +17,7 @@ function slugifyWord(word: string): string {
 let currentUtterance: SpeechSynthesisUtterance | null = null;
 
 // Reads the word with the browser's own voice (en-US). Used when there is no MP3.
-function speakWithBrowser(text: string): boolean {
+function speakWithBrowser(text: string, rate: number): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
   const synth = window.speechSynthesis;
 
@@ -27,6 +28,7 @@ function speakWithBrowser(text: string): boolean {
 
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "en-US";
+  utterance.rate = rate;
 
   // Prefer a voice installed on the device; Edge's online "Natural" voices can stay silent.
   const voices = synth.getVoices();
@@ -46,6 +48,7 @@ function speakWithBrowser(text: string): boolean {
 
 // Plays /audio/words/<slug>.mp3 if it exists; otherwise falls back to the browser voice,
 // so the button is never silent for words that have no recorded file yet.
+// Both use the speed chosen in AudioSpeedControl (0.7x, 0.85x or 1x).
 export function WordAudioButton({ word }: { word: string }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const missingRef = useRef(false); // this word has no MP3: skip straight to the voice
@@ -65,7 +68,7 @@ export function WordAudioButton({ word }: { word: string }) {
   }, []);
 
   function fallback() {
-    if (!speakWithBrowser(word)) setFailed(true);
+    if (!speakWithBrowser(word, getAudioSpeed())) setFailed(true);
   }
 
   function play() {
@@ -84,6 +87,7 @@ export function WordAudioButton({ word }: { word: string }) {
     }
 
     audio.currentTime = 0;
+    audio.playbackRate = getAudioSpeed();
     audio.play().catch((err: unknown) => {
       console.warn("Word audio file not playable, using browser voice:", src, err);
       missingRef.current = true;

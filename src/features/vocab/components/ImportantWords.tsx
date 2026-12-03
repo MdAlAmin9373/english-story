@@ -1,3 +1,4 @@
+import { AudioSpeedControl } from "@/features/audio/components/AudioSpeedControl";
 import { WordAudioButton } from "@/features/stories/components/WordAudioButton";
 import { toBnDigits } from "@/features/stories/labels";
 import { TenseTable } from "@/features/vocab/components/TenseTable";
@@ -17,9 +18,13 @@ export async function ImportantWords({ chapterId }: { chapterId: string }) {
 
   return (
     <section aria-labelledby="important-words" className="flex flex-col gap-3 pt-4">
-      <h2 id="important-words" className="text-xl font-bold text-ink">
-        গুরুত্বপূর্ণ শব্দ · <span lang="en">Important words</span>
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <h2 id="important-words" className="text-xl font-bold text-ink">
+          গুরুত্বপূর্ণ শব্দ · <span lang="en">Important words</span>
+        </h2>
+        {/* Speed for every pronunciation button below (remembered in this browser). */}
+        <AudioSpeedControl />
+      </div>
 
       <ul className="grid gap-3 sm:grid-cols-2">
         {words.map((w) => {
