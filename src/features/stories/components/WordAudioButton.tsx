@@ -12,17 +12,34 @@ function slugifyWord(word: string): string {
     .replace(/^-|-$/g, "");
 }
 
+// Keeps the current utterance alive: Chrome/Edge can drop one that is garbage-collected.
+let currentUtterance: SpeechSynthesisUtterance | null = null;
+
 // Reads the word with the browser's own voice (en-US). Used when there is no MP3.
 function speakWithBrowser(text: string): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
   const synth = window.speechSynthesis;
-  synth.cancel(); // Chrome can get stuck on a previous utterance
+
+  // Cancel only if something is actually playing: in Edge, cancel() right before
+  // speak() can swallow the new utterance.
+  if (synth.speaking || synth.pending) synth.cancel();
+  if (synth.paused) synth.resume();
+
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "en-US";
+
+  // Prefer a voice installed on the device; Edge's online "Natural" voices can stay silent.
   const voices = synth.getVoices();
   const voice =
-    voices.find((v) => v.lang === "en-US") ?? voices.find((v) => v.lang.startsWith("en"));
+    voices.find((v) => v.lang === "en-US" && v.localService) ??
+    voices.find((v) => v.lang === "en-US") ??
+    voices.find((v) => v.lang.startsWith("en"));
   if (voice) utterance.voice = voice;
+
+  currentUtterance = utterance;
+  utterance.onend = () => {
+    if (currentUtterance === utterance) currentUtterance = null;
+  };
   synth.speak(utterance);
   return true;
 }
