@@ -2,28 +2,37 @@
 
 import { useSyncExternalStore } from "react";
 
-// Playback speed shared by every audio button, remembered in this browser.
-export const AUDIO_SPEEDS = [0.7, 0.85, 1] as const;
-export type AudioSpeed = (typeof AUDIO_SPEEDS)[number];
+// Playback speed shared by every audio button (words and sentences),
+// remembered in this browser. Any value from 0.5x to 1.5x in 0.05 steps.
+export const MIN_SPEED = 0.5;
+export const MAX_SPEED = 1.5;
+export const SPEED_STEP = 0.05;
+export const DEFAULT_SPEED = 1;
 
 const KEY = "es-audio-speed";
 const EVENT = "es-audio-speed-change";
 
-function isSpeed(value: number): value is AudioSpeed {
-  return (AUDIO_SPEEDS as readonly number[]).includes(value);
+// Rounds to the nearest step and keeps it inside the range; null for junk.
+export function normalizeSpeed(value: number): number | null {
+  if (!Number.isFinite(value)) return null;
+  const stepped = Math.round(value / SPEED_STEP) * SPEED_STEP;
+  const clamped = Math.min(MAX_SPEED, Math.max(MIN_SPEED, stepped));
+  return Number(clamped.toFixed(2));
 }
 
-export function getAudioSpeed(): AudioSpeed {
-  if (typeof window === "undefined") return 1;
+export function getAudioSpeed(): number {
+  if (typeof window === "undefined") return DEFAULT_SPEED;
   try {
-    const value = Number(window.localStorage.getItem(KEY));
-    return isSpeed(value) ? value : 1;
+    const raw = window.localStorage.getItem(KEY);
+    if (raw === null) return DEFAULT_SPEED;
+    return normalizeSpeed(Number(raw)) ?? DEFAULT_SPEED;
   } catch {
-    return 1;
+    return DEFAULT_SPEED;
   }
 }
 
-export function setAudioSpeed(speed: AudioSpeed) {
+export function setAudioSpeed(value: number) {
+  const speed = normalizeSpeed(value) ?? DEFAULT_SPEED;
   try {
     window.localStorage.setItem(KEY, String(speed));
   } catch {
@@ -41,6 +50,6 @@ function subscribe(onChange: () => void) {
   };
 }
 
-export function useAudioSpeed(): AudioSpeed {
-  return useSyncExternalStore(subscribe, getAudioSpeed, () => 1);
+export function useAudioSpeed(): number {
+  return useSyncExternalStore(subscribe, getAudioSpeed, () => DEFAULT_SPEED);
 }
