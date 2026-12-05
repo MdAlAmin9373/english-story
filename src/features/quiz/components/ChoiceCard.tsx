@@ -5,6 +5,8 @@ import { AnswerFeedback, OptionList } from "./AnswerParts";
 import { HintPanel } from "./HintPanel";
 import { useAnswer, type SolvedQuestion } from "./use-answer";
 
+import { Celebration } from "@/features/celebrate/components/Celebration";
+
 export function ChoiceCard({
   number,
   questionId,
@@ -24,10 +26,11 @@ export function ChoiceCard({
   hint: string | null; // only when this reader already revealed it
   solved: SolvedQuestion | null;
 }) {
-  const { chosen, result, error, pending, everSolved, choose, reset } = useAnswer(questionId, solved);
+  const { chosen, result, error, pending, everSolved, celebration, choose, reset } = useAnswer(questionId, solved);
 
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+    <article className="relative flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+      <Celebration pick={celebration} />
       <header className="flex flex-col gap-1">
         <p className="text-xs text-accent">প্রশ্ন {toBnDigits(number)} · সঠিক উত্তর বাছুন</p>
         <p className="text-ink">{promptBn}</p>

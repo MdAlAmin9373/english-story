@@ -7,6 +7,8 @@ import { useAnswer, type SolvedQuestion } from "./use-answer";
 
 const BLANK = "___";
 
+import { Celebration } from "@/features/celebrate/components/Celebration";
+
 export function FillGapCard({
   number,
   questionId,
@@ -26,7 +28,7 @@ export function FillGapCard({
   hint: string | null; // only when this reader already revealed it
   solved: SolvedQuestion | null;
 }) {
-  const { chosen, result, error, pending, everSolved, choose, reset } = useAnswer(questionId, solved);
+  const { chosen, result, error, pending, everSolved, celebration, choose, reset } = useAnswer(questionId, solved);
   const [before, ...rest] = promptEn.split(BLANK);
   const after = rest.join(BLANK);
   const filled = result?.correct
@@ -36,7 +38,8 @@ export function FillGapCard({
       : null;
 
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+    <article className="relative flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+      <Celebration pick={celebration} />
       <header className="flex flex-col gap-1">
         <p className="text-xs text-accent">প্রশ্ন {toBnDigits(number)} · শূন্যস্থান পূরণ করুন</p>
         <p className="text-ink-muted">{promptBn}</p>

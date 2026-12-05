@@ -5,6 +5,8 @@ import { submitAnswer } from "../actions";
 import { useQuizProgress } from "./QuizProgress";
 
 // correctIndex is known only after a correct answer (or for a question solved earlier).
+import { pickCelebration, type CelebrationPick } from "@/features/celebrate/praise";
+
 export type AnswerState =
   | { correct: true; correctIndex: number; points: number; restored: boolean }
   | { correct: false; attempt: number };
@@ -25,6 +27,7 @@ export function useAnswer(questionId: string, solved: SolvedQuestion | null) {
   // Stays true after the first correct answer, even across a reset, so the hint panel keeps
   // hiding the penalty note (the points are already locked).
   const [everSolved, setEverSolved] = useState(solved !== null);
+  const [celebration, setCelebration] = useState<CelebrationPick | null>(null);
 
   function choose(index: number) {
     if (result?.correct || pending) return;
@@ -39,6 +42,7 @@ export function useAnswer(questionId: string, solved: SolvedQuestion | null) {
       } else if (res.correct) {
         setResult({ correct: true, correctIndex: res.correctIndex, points: res.points, restored: false });
         setEverSolved(true);
+        setCelebration(pickCelebration());
         markQuestion(questionId, res.points);
       } else {
         setResult({ correct: false, attempt: res.attempt });
@@ -55,5 +59,5 @@ export function useAnswer(questionId: string, solved: SolvedQuestion | null) {
     setError(null);
   }
 
-  return { chosen, result, error, pending, everSolved, choose, reset };
+  return { chosen, result, error, pending, everSolved, celebration, choose, reset };
 }

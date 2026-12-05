@@ -8,7 +8,7 @@ import {
   setAudioSpeed,
   useAudioSpeed,
 } from "../speed";
-
+import { PraiseSoundToggle } from "@/features/celebrate/components/PraiseSoundToggle";
 const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
 
 // 0.85 -> "০.৮৫×", 1 -> "১×", 1.5 -> "১.৫×"
@@ -62,6 +62,7 @@ export function AudioSpeedControl() {
           ১×
         </button>
       )}
+      <PraiseSoundToggle />
     </div>
   );
 }

@@ -29,6 +29,9 @@ function placeInOrder(tokens: string[], answer: string): number[] {
 
 // Words are chips: drag them with mouse or touch (Pointer Events), or tap/press Enter to move.
 // After a wrong check the user rearranges and checks again (unlimited retries).
+import { Celebration } from "@/features/celebrate/components/Celebration";
+import { pickCelebration, type CelebrationPick } from "@/features/celebrate/praise";
+
 export function SentenceOrderGame({
   taskId,
   promptBn,
@@ -58,6 +61,7 @@ export function SentenceOrderGame({
   // Stays true after the first correct answer, even across a reset, so the hint panel keeps
   // hiding the penalty note (the points are already locked).
   const [everSolved, setEverSolved] = useState(solved !== null);
+  const [celebration, setCelebration] = useState<CelebrationPick | null>(null);
 
   const answerRef = useRef<HTMLDivElement>(null);
   const bankRef = useRef<HTMLDivElement>(null);
@@ -145,6 +149,7 @@ export function SentenceOrderGame({
       } else if (res.correct) {
         setResult({ correct: true, points: res.points, restored: false });
         setEverSolved(true);
+        setCelebration(pickCelebration());
         markTask(taskId, res.points);
       } else {
         setResult({ correct: false, attempt: res.attempt });
@@ -199,11 +204,13 @@ export function SentenceOrderGame({
   }
 
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+    <article className="relative flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
       <header className="flex flex-col gap-1">
         <p className="text-xs text-accent">শব্দ সাজিয়ে বাক্য বানান</p>
         <p className="text-ink">{promptBn}</p>
       </header>
+
+      <Celebration pick={celebration} />
 
       <HintPanel kind="task" id={taskId} hasHint={hasHint} initialHint={hint} solved={everSolved} />
 
