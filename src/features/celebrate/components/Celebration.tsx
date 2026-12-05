@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getAudioSpeed } from "@/features/audio/speed";
+import { praiseAudio } from "../praise-audio";
 import { getPraiseSoundOn, type CelebrationKind, type CelebrationPick } from "../praise";
 
 const COLORS = ["var(--accent)", "var(--success)", "var(--focus)", "var(--danger-strong)"];
@@ -75,7 +76,7 @@ function Burst({ pick }: { pick: CelebrationPick }) {
 
   useEffect(() => {
     if (getPraiseSoundOn()) {
-      const audio = new Audio(`/audio/praise/${pick.slug}.mp3`);
+      const audio = praiseAudio(pick.slug);
       audio.playbackRate = getAudioSpeed();
       audio.play().catch(() => {}); // blocked or missing: stay silent
     }
