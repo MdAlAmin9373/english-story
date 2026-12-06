@@ -8,8 +8,8 @@
 
 type Engine = { c: AudioContext; out: GainNode };
 
-const MUSIC_VOLUME = 1;
-const DUCK_LEVEL = 0.4; // share of MUSIC_VOLUME while the voice plays
+const MUSIC_VOLUME = 2.5;
+const DUCK_LEVEL = 0.7; // share of MUSIC_VOLUME while the voice plays
 const DUCK_SAFETY_MS = 2500;
 
 let engine: Engine | null = null;
@@ -27,7 +27,7 @@ function getEngine(): Engine | null {
     const c = new AC();
     const out = c.createGain();
     out.gain.value = MUSIC_VOLUME;
-    out.connect(c.destination);
+    const limiter = c.createDynamicsCompressor(); limiter.threshold.value = -6; limiter.knee.value = 6; limiter.ratio.value = 12; limiter.attack.value = 0.003; limiter.release.value = 0.15; out.connect(limiter); limiter.connect(c.destination);
     engine = { c, out };
   }
   if (engine.c.state === "suspended") void engine.c.resume();

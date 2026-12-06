@@ -34,7 +34,7 @@ async def main():
             continue
         try:
             # A little brighter and quicker than normal, to sound cheerful.
-            await edge_tts.Communicate(text, VOICE, rate="+5%", pitch="+10Hz").save(path)
+            await edge_tts.Communicate(text, VOICE, rate="+5%", pitch="+10Hz", volume="+80%").save(path)
             made += 1
             print(f"Saved: {slug}.mp3")
         except Exception as e:
