@@ -13,11 +13,11 @@ type Failure = { ok: false; error: string };
 type Graded = { ok: true; attempt: number; points: number };
 // The answer is revealed only after a correct attempt, so retries stay honest.
 export type AnswerResult =
-  | (Graded & { correct: true; correctIndex: number })
+  | (Graded & { correct: true; correctIndex: number; chapterDone?: boolean })
   | (Graded & { correct: false })
   | Failure;
 export type OrderResult =
-  | (Graded & { correct: true; answer: string })
+  | (Graded & { correct: true; answer: string; chapterDone?: boolean })
   | (Graded & { correct: false })
   | Failure;
 export type CompleteResult = { ok: true } | Failure;
@@ -51,7 +51,7 @@ export async function submitAnswer(input: unknown): Promise<AnswerResult> {
 
   const question = await db.quizQuestion.findFirst({
     where: { id: questionId, chapter: published },
-    select: { id: true, options: true, correctIndex: true, ...lockFields },
+    select: { id: true, options: true, correctIndex: true, chapterId: true, ...lockFields },
   });
   const options = question && parseOptions(question.options);
   if (!question || !options) return { ok: false, error: MSG.notFound };
@@ -79,7 +79,7 @@ export async function submitAnswer(input: unknown): Promise<AnswerResult> {
   const points = itemPoints(attempts, hintUse !== null);
   const graded = { ok: true, attempt: attempts.length, points } as const;
   return correct
-    ? { ...graded, correct, correctIndex: question.correctIndex }
+    ? { ...graded, correct, correctIndex: question.correctIndex, ...(await completeIfDone(question.chapterId, user.id)) }
     : { ...graded, correct };
 }
 
@@ -93,7 +93,7 @@ export async function checkOrder(input: unknown): Promise<OrderResult> {
 
   const task = await db.sentenceOrderTask.findFirst({
     where: { id: taskId, chapter: published },
-    select: { id: true, en: true, ...lockFields },
+    select: { id: true, en: true, chapterId: true, ...lockFields },
   });
   if (!task) return { ok: false, error: MSG.notFound };
   if ((await getChapterLock(task.chapter, user.id)).locked) {
@@ -116,7 +116,7 @@ export async function checkOrder(input: unknown): Promise<OrderResult> {
 
   const points = itemPoints(attempts, hintUse !== null);
   const graded = { ok: true, attempt: attempts.length, points } as const;
-  return correct ? { ...graded, correct, answer: task.en } : { ...graded, correct };
+  return correct ? { ...graded, correct, answer: task.en, ...(await completeIfDone(task.chapterId, user.id)) } : { ...graded, correct };
 }
 
 // Reveals a hint. It is recorded only while the item is unsolved, so a record always means
@@ -177,6 +177,30 @@ export async function revealHint(input: unknown): Promise<HintResult> {
     }
   }
   return { ok: true, hint: item.hint };
+}
+
+// Marks the chapter complete as soon as every question and order task is solved,
+// so readers never need a separate button. Adds { chapterDone: true } only when it
+// has just completed, and never throws: grading must not fail because of this step.
+async function completeIfDone(chapterId: string, userId: string): Promise<{ chapterDone?: true }> {
+  try {
+    const existing = await db.userProgress.findUnique({
+      where: { userId_chapterId: { userId, chapterId } },
+      select: { id: true },
+    });
+    if (existing) return {};
+    const status = await getChapterStatus(chapterId, userId);
+    if (!status.requirements.done) return {};
+    await db.userProgress.upsert({
+      where: { userId_chapterId: { userId, chapterId } },
+      create: { userId, chapterId },
+      update: {},
+    });
+    refresh();
+    return { chapterDone: true };
+  } catch {
+    return {};
+  }
 }
 
 // Re-checks the lock and the requirements on the server; the button state is never trusted.
