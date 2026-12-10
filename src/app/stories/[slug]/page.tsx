@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ProgressBar } from "@/components/ProgressBar";
 import { getCurrentUser } from "@/features/auth/session";
 import { scoreLabel } from "@/features/progress/labels";
 import { getStoryProgress, type StoryProgressDetail } from "@/features/progress/queries";
@@ -88,49 +87,13 @@ async function StoryDetails({ params }: { params: Promise<{ slug: string }> }) {
   );
 }
 
-// Logged-in view: progress, total score, main button and the locked/completed outline.
+// Logged-in view: the locked/completed outline, with the total score at the end.
 function CourseOutline({ story }: { story: StoryProgressDetail }) {
-  const { progress, score, chapters } = story;
+  const { score, chapters } = story;
   const base = `/stories/${story.slug}`;
-  const first = chapters[0]?.order;
-
-  const main =
-    first === undefined
-      ? null
-      : progress.nextOrder === null
-        ? { href: `${base}/${first}`, label: "আবার পড়ুন" }
-        : progress.completed === 0
-          ? { href: `${base}/${progress.nextOrder}`, label: "শুরু করুন" }
-          : {
-              href: `${base}/${progress.nextOrder}`,
-              label: `চালিয়ে যান: অধ্যায় ${toBnDigits(progress.nextOrder)}`,
-            };
 
   return (
     <section aria-labelledby="course-outline" className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
-          <p className="text-ink">
-            {scoreLabel(progress.completed, progress.total)} অধ্যায় শেষ
-          </p>
-          <p className="font-semibold text-ink">মোট স্কোর: {scoreLabel(score.points, score.max)}</p>
-        </div>
-        <ProgressBar
-          value={progress.completed}
-          max={progress.total}
-          label="গল্পের অগ্রগতি"
-          valueText={`${scoreLabel(progress.completed, progress.total)} অধ্যায় শেষ`}
-        />
-        {main && (
-          <Link
-            href={main.href}
-            className="self-start rounded-lg bg-accent px-5 py-2 font-semibold text-on-accent hover:opacity-90"
-          >
-            {main.label}
-          </Link>
-        )}
-      </div>
-
       <h2 id="course-outline" className="text-lg font-semibold text-ink">
         অধ্যায়সমূহ
       </h2>
@@ -198,6 +161,12 @@ function CourseOutline({ story }: { story: StoryProgressDetail }) {
           );
         })}
       </ol>
+
+      {score.max > 0 && (
+        <p className="rounded-xl border border-line bg-surface p-4 font-semibold text-ink">
+          মোট স্কোর: {scoreLabel(score.points, score.max)}
+        </p>
+      )}
     </section>
   );
 }
