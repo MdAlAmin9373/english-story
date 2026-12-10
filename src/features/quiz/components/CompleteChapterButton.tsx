@@ -1,24 +1,14 @@
 "use client";
 
-import { useState, useTransition } from "react";
 import { remainingLabel } from "@/features/progress/labels";
-import { completeChapter } from "../actions";
 import { useQuizProgress } from "./QuizProgress";
 
-// Enabled once every item is solved; completeChapter re-checks this on the server.
-export function CompleteChapterButton({
-  chapterId,
-  completed,
-}: {
-  chapterId: string;
-  completed: boolean;
-}) {
-  const [done, setDone] = useState(completed);
-  const [error, setError] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
+// Chapters complete themselves on the server once every item is solved
+// (see completeIfDone in ../actions), so this only shows the status.
+export function CompleteChapterButton({ completed }: { chapterId: string; completed: boolean }) {
   const progress = useQuizProgress();
 
-  if (done) {
+  if (completed || progress.done) {
     return (
       <p role="status" className="font-semibold text-success">
         ✓ অধ্যায় সম্পন্ন হয়েছে
@@ -26,38 +16,9 @@ export function CompleteChapterButton({
     );
   }
 
-  function complete() {
-    setError(null);
-    startTransition(async () => {
-      const res = await completeChapter({ chapterId });
-      if (res.ok) setDone(true);
-      else setError(res.error);
-    });
-  }
-
-  const reason = progress.done ? null : remainingLabel(progress);
-
   return (
-    <div className="flex flex-col items-start gap-2">
-      <button
-        type="button"
-        onClick={complete}
-        disabled={pending || !progress.done}
-        aria-describedby={reason ? "complete-reason" : undefined}
-        className="min-h-11 rounded-lg bg-accent px-5 py-2 font-semibold text-on-accent disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {pending ? "সংরক্ষণ হচ্ছে…" : "অধ্যায় শেষ"}
-      </button>
-      {reason && (
-        <p id="complete-reason" className="text-sm text-ink-muted">
-          {reason} — শেষ করতে সবগুলো সঠিক করুন।
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="text-sm text-danger">
-          {error}
-        </p>
-      )}
-    </div>
+    <p className="text-sm text-ink-muted">
+      {remainingLabel(progress)} — শেষ করতে সবগুলো সঠিক করুন।
+    </p>
   );
 }

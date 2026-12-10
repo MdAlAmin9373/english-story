@@ -6,6 +6,7 @@ import { loginPathWithNext } from "@/features/auth/next-path";
 import { getCurrentUser } from "@/features/auth/session";
 import { ChapterNotes } from "@/features/notes/components/ChapterNotes";
 import { getChapterLock, getChapterStatus } from "@/features/progress/queries";
+import { ChapterComplete } from "@/features/quiz/components/ChapterComplete";
 import { ChapterQuiz } from "@/features/quiz/components/ChapterQuiz";
 import { ChapterScoreCard } from "@/features/quiz/components/ChapterScoreCard";
 import { QuizProgressProvider } from "@/features/quiz/components/QuizProgress";
@@ -59,6 +60,12 @@ async function ChapterReader({
         getChapterStatus(chapter.id, user.id),
       ])
     : [null, null];
+
+  // A completed chapter opens as fresh practice; finishing it again celebrates again.
+  const replay = status?.requirements.done ?? false;
+  const practice = status && replay ? { ...status, solvedQuestions: {}, solvedTasks: {} } : status;
+  // New on every server render, so each open starts the practice anew.
+  const visitKey = crypto.randomUUID();
 
   const header = (
     <>
@@ -119,9 +126,9 @@ async function ChapterReader({
         <ChapterNotes chapterId={chapter.id} />
       </Suspense>
 
-      {user && status ? (
+      {user && practice ? (
         <Suspense fallback={<p className="text-ink-muted">অনুশীলন লোড হচ্ছে…</p>}>
-          <ChapterQuiz chapterId={chapter.id} userId={user.id} status={status} />
+          <ChapterQuiz chapterId={chapter.id} userId={user.id} status={practice} />
         </Suspense>
       ) : (
         <p className="rounded-xl border border-line bg-surface p-4 text-ink-muted">
@@ -145,12 +152,14 @@ async function ChapterReader({
       {status ? (
         // The score card and the quiz share one live state, seeded from the server.
         <QuizProgressProvider
+          key={visitKey}
           questionTotal={status.requirements.questions.total}
           taskTotal={status.requirements.tasks.total}
-          solvedQuestions={status.solvedQuestions}
-          solvedTasks={status.solvedTasks}
+          solvedQuestions={replay ? {} : status.solvedQuestions}
+          solvedTasks={replay ? {} : status.solvedTasks}
         >
           <ChapterScoreCard position={chapter.position} total={chapter.total} />
+          <ChapterComplete href={chapter.nextOrder !== null ? base + "/" + chapter.nextOrder : base} isLast={chapter.nextOrder === null} />
           {content}
         </QuizProgressProvider>
       ) : (

@@ -224,3 +224,34 @@ if (typeof window !== "undefined") {
   window.addEventListener("pointerdown", unlock, { once: true, capture: true });
   window.addEventListener("keydown", unlock, { once: true, capture: true });
 }
+/** A bigger jingle for finishing a whole chapter: a short fanfare, then a sparkle. */
+export function playFanfare(): void {
+  const e = getEngine();
+  if (!e) return;
+  try {
+    const notes: Array<[number, number, number]> = [
+      [392, 0, 0.14],
+      [523.25, 0.15, 0.14],
+      [659.25, 0.3, 0.14],
+      [783.99, 0.45, 0.8],
+    ];
+    for (const [f, t, d] of notes) {
+      tone(e, f, t, d, 'triangle', 0.22);
+      tone(e, f * 2, t, d * 0.6, 'sine', 0.06);
+    }
+    [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(e, f, 0.95 + i * 0.06, 0.7, 'sine', 0.12, 0.002));
+  } catch {
+    // audio is a bonus: never let it break the celebration
+  }
+}
+
+let bigCelebrationUntil = 0;
+
+/** The chapter-complete celebration is on: the small per-question one stays silent. */
+export function markBigCelebration(ms: number): void {
+  bigCelebrationUntil = Date.now() + ms;
+}
+
+export function bigCelebrationActive(): boolean {
+  return Date.now() < bigCelebrationUntil;
+}

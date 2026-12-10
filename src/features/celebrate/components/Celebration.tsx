@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { getAudioSpeed } from "@/features/audio/speed";
 import { praiseAudio } from "../praise-audio";
-import { duckWhile, playJingle } from "../jingles";
+import { bigCelebrationActive, duckWhile, playJingle } from "../jingles";
 import { getPraiseSoundOn, type CelebrationKind, type CelebrationPick } from "../praise";
 
 const COLORS = ["var(--accent)", "var(--success)", "var(--focus)", "var(--danger-strong)"];
@@ -79,7 +79,7 @@ function Burst({ pick }: { pick: CelebrationPick }) {
     if (getPraiseSoundOn()) {
       const audio = praiseAudio(pick.slug);
       audio.playbackRate = getAudioSpeed();
-      playJingle(); duckWhile(audio); audio.play().catch(() => {}); // blocked or missing: stay silent
+      if (!bigCelebrationActive()) { playJingle(); duckWhile(audio); audio.play().catch(() => {}); } // blocked or missing: stay silent
     }
     const timer = setTimeout(() => setVisible(false), 1700);
     return () => clearTimeout(timer);

@@ -196,7 +196,6 @@ async function completeIfDone(chapterId: string, userId: string): Promise<{ chap
       create: { userId, chapterId },
       update: {},
     });
-    refresh();
     return { chapterDone: true };
   } catch {
     return {};
