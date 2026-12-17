@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "StoryCategory" ADD VALUE 'BASIC_ENGLISH' BEFORE 'DAILY_LIFE';

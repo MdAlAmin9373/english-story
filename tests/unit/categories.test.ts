@@ -15,8 +15,8 @@ import {
 import { THEMES } from "@/features/theme/theme";
 
 describe("category metadata", () => {
-  test("has exactly six categories", () => {
-    expect(CATEGORIES).toHaveLength(6);
+  test("has exactly seven categories", () => {
+    expect(CATEGORIES).toHaveLength(7);
   });
 
   test("covers every StoryCategory enum value exactly once", () => {
@@ -32,6 +32,7 @@ describe("category metadata", () => {
 
   test("has the agreed Bengali and English names", () => {
     expect(CATEGORIES.map((c) => [c.value, c.nameBn, c.nameEn])).toEqual([
+      ["BASIC_ENGLISH", "\u09AC\u09C7\u09B8\u09BF\u0995 \u0987\u0982\u09B2\u09BF\u09B6", "Basic English"],
       ["DAILY_LIFE", "দৈনন্দিন জীবন", "Daily Life"],
       ["MYSTERY_ADVENTURE", "রহস্য ও রোমাঞ্চ", "Mystery & Adventure"],
       ["FUNNY", "হাসির গল্প", "Funny Stories"],
@@ -77,6 +78,7 @@ describe("buildCategoryCounts", () => {
       { category: "FABLES", count: 1 },
     ]);
     expect(counts).toEqual({
+      BASIC_ENGLISH: 0,
       DAILY_LIFE: 0,
       MYSTERY_ADVENTURE: 0,
       FUNNY: 0,

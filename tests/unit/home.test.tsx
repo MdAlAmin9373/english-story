@@ -35,6 +35,7 @@ describe("home page", () => {
 
 describe("Bookshelf", () => {
   const counts: CategoryCounts = {
+    BASIC_ENGLISH: 0,
     DAILY_LIFE: 3,
     MYSTERY_ADVENTURE: 0,
     FUNNY: 1,
@@ -47,7 +48,7 @@ describe("Bookshelf", () => {
     render(<Bookshelf counts={counts} />);
     const shelf = screen.getByRole("list", { name: "গল্পের বিভাগ" });
     const links = within(shelf).getAllByRole("link");
-    expect(links).toHaveLength(6);
+    expect(links).toHaveLength(7);
     expect(links.map((a) => a.getAttribute("href"))).toEqual(
       CATEGORIES.map((c) => `/stories/category/${c.slug}`),
     );
@@ -74,6 +75,6 @@ describe("Bookshelf", () => {
     render(<Bookshelf counts={counts} />);
     const link = screen.getByRole("link", { name: "উপকথা ও নীতিকথা Fables শীঘ্রই আসছে" });
     expect(link.getAttribute("href")).toBe("/stories/category/fables");
-    expect(screen.getAllByText("শীঘ্রই আসছে")).toHaveLength(3);
+    expect(screen.getAllByText("শীঘ্রই আসছে")).toHaveLength(4);
   });
 });

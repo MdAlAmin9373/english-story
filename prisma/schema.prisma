@@ -76,6 +76,7 @@ enum PublishStatus {
 
 // Home page bookshelf; metadata (slugs, names, colors) lives in features/stories/categories.ts.
 enum StoryCategory {
+  BASIC_ENGLISH
   DAILY_LIFE
   MYSTERY_ADVENTURE
   FUNNY

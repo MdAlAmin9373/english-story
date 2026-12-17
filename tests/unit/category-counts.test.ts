@@ -38,6 +38,7 @@ describe("getPublishedCategoryCounts", () => {
       _count: { _all: true },
     });
     expect(counts).toEqual({
+      BASIC_ENGLISH: 0,
       DAILY_LIFE: 0,
       MYSTERY_ADVENTURE: 0,
       FUNNY: 1,
@@ -50,7 +51,7 @@ describe("getPublishedCategoryCounts", () => {
   test("an empty database gives 0 for every category", async () => {
     db.story.groupBy.mockResolvedValue([]);
     const counts = await getPublishedCategoryCounts();
-    expect(Object.values(counts)).toEqual([0, 0, 0, 0, 0, 0]);
+    expect(Object.values(counts)).toEqual([0, 0, 0, 0, 0, 0, 0]);
   });
 
   test("is tagged so admin actions can refresh it", async () => {

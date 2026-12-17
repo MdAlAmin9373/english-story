@@ -26,6 +26,7 @@ function colors(slug: string) {
 
 // Display order on the home page shelf.
 export const CATEGORIES = [
+  { value: "BASIC_ENGLISH", slug: "basic-english", nameBn: "\u09AC\u09C7\u09B8\u09BF\u0995 \u0987\u0982\u09B2\u09BF\u09B6", nameEn: "Basic English", icon: "\u{1F4D8}", ...colors("basic-english") },
   {
     value: "DAILY_LIFE",
     slug: "daily-life",
