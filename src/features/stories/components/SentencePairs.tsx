@@ -23,7 +23,10 @@ export function SentencePairs({
       <ol className="flex flex-col gap-3">
         {sentences.map((sentence) => {
           const audio = sentenceAudio(sentence.en) ?? sentenceAudio(sentence.bn);
-          const lines = sentence.en.split(/\r?\n/);
+          const swapped = !/[A-Za-z]/.test(sentence.en.split(/\r?\n/)[0]) && /[A-Za-z]/.test(sentence.bn.split(/\r?\n/)[0]);
+          const enText = swapped ? sentence.bn : sentence.en;
+          const bnText = swapped ? sentence.en : sentence.bn;
+          const lines = enText.split(/\r?\n/);
           const english = lines.filter((l) => !/[\u0980-\u09FF]/.test(l)).join("\n").trim();
           const pronunciation = lines.filter((l) => /[\u0980-\u09FF]/.test(l)).join("\n").trim();
           return (
@@ -52,7 +55,7 @@ export function SentencePairs({
                   </span>
                 )}
               </div>
-              <p className="text-ink-muted sm:text-lg">{sentence.bn}</p>
+              <p className="text-ink-muted sm:text-lg">{bnText}</p>
             </li>
           );
         })}
