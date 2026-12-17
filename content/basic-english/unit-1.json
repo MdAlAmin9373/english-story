@@ -1,0 +1,381 @@
+{
+  "story": {
+    "slug": "basic-english-1",
+    "titleEn": "Basic English 1: Hello, Friends!",
+    "titleBn": "বেসিক ইংলিশ ১: হ্যালো, বন্ধুরা!",
+    "summaryEn": "Learn to greet, introduce yourself and make friends at school with Rafi, Tumpa and Sohel.",
+    "summaryBn": "রাফি, টুম্পা আর সোহেলের সঙ্গে স্কুলে শুভেচ্ছা জানানো, নিজের পরিচয় দেওয়া আর বন্ধু বানানো শিখি।",
+    "genre": "DAILY_LIFE",
+    "category": "BASIC_ENGLISH",
+    "level": 1,
+    "status": "PUBLISHED"
+  },
+  "chapters": [
+    {
+      "order": 1,
+      "titleEn": "Hello (1/3): The First Day of School",
+      "titleBn": "হ্যালো (১/৩): স্কুলের প্রথম দিন",
+      "requiresLogin": false,
+      "sentences": [
+        {
+          "en": "It is the first day of school.\nইট ইজ দ্য ফার্স্ট ডে অফ স্কুল।",
+          "bn": "আজ স্কুলের প্রথম দিন।"
+        },
+        {
+          "en": "Rafi sees a girl near the door.\nরাফি সিজ আ গার্ল নিয়ার দ্য ডোর।",
+          "bn": "রাফি দরজার কাছে একটা মেয়েকে দেখে।"
+        },
+        {
+          "en": "\"Hello! My name is Rafi.\"\nহ্যালো! মাই নেইম ইজ রাফি।",
+          "bn": "\"হ্যালো! আমার নাম রাফি।\""
+        },
+        {
+          "en": "\"Hi, Rafi! I am Tumpa.\"\nহাই, রাফি! আই অ্যাম টুম্পা।",
+          "bn": "\"হাই, রাফি! আমি টুম্পা।\""
+        },
+        {
+          "en": "\"Nice to meet you, Tumpa.\"\nনাইস টু মিট ইউ, টুম্পা।",
+          "bn": "\"তোমার সঙ্গে দেখা হয়ে ভালো লাগল, টুম্পা।\""
+        }
+      ],
+      "words": [
+        {
+          "word": "hello",
+          "meaningBn": "হ্যালো, সম্ভাষণ",
+          "pronunciationBn": "হ্যালো",
+          "exampleEn": "Hello, Tumpa!",
+          "exampleBn": "হ্যালো, টুম্পা!"
+        },
+        {
+          "word": "hi",
+          "meaningBn": "হাই (বন্ধুদের মধ্যে)",
+          "pronunciationBn": "হাই",
+          "exampleEn": "Hi, Rafi!",
+          "exampleBn": "হাই, রাফি!"
+        },
+        {
+          "word": "name",
+          "meaningBn": "নাম",
+          "pronunciationBn": "নেইম",
+          "exampleEn": "My name is Rafi.",
+          "exampleBn": "আমার নাম রাফি।"
+        },
+        {
+          "word": "meet",
+          "meaningBn": "দেখা হওয়া",
+          "pronunciationBn": "মিট",
+          "exampleEn": "Nice to meet you.",
+          "exampleBn": "দেখা হয়ে ভালো লাগল।"
+        }
+      ],
+      "notes": [
+        {
+          "kind": "GRAMMAR",
+          "titleBn": "নিজের পরিচয়",
+          "titleEn": "Introducing yourself",
+          "bodyBn": "নিজের পরিচয় দুভাবে দেওয়া যায়: I am + নাম (I am Tumpa), অথবা My name is + নাম (My name is Rafi)। বাংলায় \"আমি টুম্পা\" বলতে মাঝে কিছু লাগে না, কিন্তু ইংরেজিতে am বা is লাগবেই।",
+          "exampleEn": "I am Tumpa. My name is Rafi."
+        }
+      ],
+      "questions": [
+        {
+          "type": "MULTIPLE_CHOICE",
+          "skill": "comprehension",
+          "promptEn": "Who does Rafi meet near the door?",
+          "promptBn": "দরজার কাছে রাফির কার সঙ্গে দেখা হয়?",
+          "options": ["Mrs. Rahman", "Tumpa", "Nila", "Sohel"],
+          "correctIndex": 1,
+          "hint": "গল্পের ৪ নম্বর বাক্যে মেয়েটি নিজেই বলে \"I am Tumpa\"।"
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "skill": "greetings",
+          "promptEn": "What do you say when you meet someone for the first time?",
+          "promptBn": "প্রথম দেখায় কী বলবে?",
+          "options": ["Good night.", "See you tomorrow.", "Nice to meet you.", "Thank you."],
+          "correctIndex": 2,
+          "hint": "meet মানে দেখা হওয়া। Good night ঘুমের আগে, See you tomorrow বিদায়ের সময়, Thank you ধন্যবাদ দিতে।"
+        },
+        {
+          "type": "FILL_GAP",
+          "skill": "my-your",
+          "promptEn": "Hello! ___ name is Rafi.",
+          "promptBn": "শূন্যস্থানে ঠিক শব্দ বসাও।",
+          "options": ["I", "My", "Me", "Mine"],
+          "correctIndex": 1,
+          "hint": "নামের আগে \"আমার\" = My। I = আমি, Me = আমাকে, আর Mine একা বসে (This is mine)।"
+        },
+        {
+          "type": "FILL_GAP",
+          "skill": "am-is-are",
+          "promptEn": "Hi, Rafi! I ___ Tumpa.",
+          "promptBn": "শূন্যস্থানে ঠিক শব্দ বসাও।",
+          "options": ["is", "are", "am", "be"],
+          "correctIndex": 2,
+          "hint": "I-এর পরে সবসময় am। is বসে he/she-এর সঙ্গে, are বসে we/you/they-এর সঙ্গে।"
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "skill": "he-she",
+          "promptEn": "Tumpa is a girl. He says hi.",
+          "promptBn": "ভুল ধরো: এখানে ভুল শব্দটা কোনটা?",
+          "options": ["Tumpa", "girl", "says", "He"],
+          "correctIndex": 3,
+          "hint": "টুম্পা মেয়ে, তাই She হবে। বাংলায় \"সে\" ছেলে-মেয়ে দুজনের জন্যই, তাই বাঙালিদের এই ভুলটা খুব হয়।"
+        }
+      ],
+      "orderTasks": [
+        {
+          "skill": "am-is-are",
+          "promptBn": "আমার নাম রাফি।",
+          "en": "My name is Rafi.",
+          "hint": "ক্রম: My name + is + নাম। বাংলায় \"হয়\" বলি না, কিন্তু ইংরেজিতে is লাগবেই।"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "titleEn": "Hello (2/3): Mrs. Rahman's Class",
+      "titleBn": "হ্যালো (২/৩): রহমান ম্যাডামের ক্লাস",
+      "requiresLogin": false,
+      "sentences": [
+        {
+          "en": "The bell rings.\nদ্য বেল রিংস।",
+          "bn": "ঘণ্টা বাজে।"
+        },
+        {
+          "en": "Mrs. Rahman comes into the class.\nমিসেস রহমান কামস ইনটু দ্য ক্লাস।",
+          "bn": "রহমান ম্যাডাম ক্লাসে আসেন।"
+        },
+        {
+          "en": "\"Good morning, children!\"\nগুড মর্নিং, চিলড্রেন!",
+          "bn": "\"শুভ সকাল, শিশুরা!\""
+        },
+        {
+          "en": "\"Good morning, teacher!\" say the children.\nগুড মর্নিং, টিচার! সে দ্য চিলড্রেন।",
+          "bn": "শিশুরা বলে, \"শুভ সকাল, ম্যাডাম!\""
+        },
+        {
+          "en": "\"Hello! I am your teacher,\" she says.\nহ্যালো! আই অ্যাম ইয়োর টিচার, শি সেজ।",
+          "bn": "তিনি বলেন, \"হ্যালো! আমি তোমাদের শিক্ষক।\""
+        }
+      ],
+      "words": [
+        {
+          "word": "morning",
+          "meaningBn": "সকাল",
+          "pronunciationBn": "মর্নিং",
+          "exampleEn": "Good morning!",
+          "exampleBn": "শুভ সকাল!"
+        },
+        {
+          "word": "teacher",
+          "meaningBn": "শিক্ষক",
+          "pronunciationBn": "টিচার",
+          "exampleEn": "She is my teacher.",
+          "exampleBn": "তিনি আমার শিক্ষক।"
+        },
+        {
+          "word": "class",
+          "meaningBn": "ক্লাস, শ্রেণি",
+          "pronunciationBn": "ক্লাস",
+          "exampleEn": "I am in Class Three.",
+          "exampleBn": "আমি তৃতীয় শ্রেণিতে।"
+        },
+        {
+          "word": "children",
+          "meaningBn": "শিশুরা, ছেলেমেয়েরা",
+          "pronunciationBn": "চিলড্রেন",
+          "exampleEn": "The children say hello.",
+          "exampleBn": "শিশুরা হ্যালো বলে।"
+        }
+      ],
+      "notes": [
+        {
+          "kind": "GRAMMAR",
+          "titleBn": "দিনের সময় অনুযায়ী শুভেচ্ছা",
+          "titleEn": "Greetings for the time of day",
+          "bodyBn": "দুপুর ১২টা পর্যন্ত Good morning, তারপর বিকেল পর্যন্ত Good afternoon, সন্ধ্যায় Good evening। Good night দেখা হলে নয়, রাতে বিদায় নেওয়ার বা ঘুমানোর আগে বলা হয়।",
+          "exampleEn": "Good morning, teacher!"
+        }
+      ],
+      "questions": [
+        {
+          "type": "MULTIPLE_CHOICE",
+          "skill": "comprehension",
+          "promptEn": "Who comes into the class?",
+          "promptBn": "ক্লাসে কে আসেন?",
+          "options": ["Tumpa", "Rafi", "Mrs. Rahman", "Nila"],
+          "correctIndex": 2,
+          "hint": "গল্পের ২ নম্বর বাক্য: Mrs. Rahman comes into the class।"
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "skill": "greetings",
+          "promptEn": "What do you say in the morning?",
+          "promptBn": "সকালে দেখা হলে কী বলবে?",
+          "options": ["Good morning", "Good night", "Goodbye", "Good evening"],
+          "correctIndex": 0,
+          "hint": "morning = সকাল। Good night রাতে বিদায়ের সময়, Goodbye বিদায়ে, Good evening সন্ধ্যায়।"
+        },
+        {
+          "type": "FILL_GAP",
+          "skill": "greetings",
+          "promptEn": "Good ___, children!",
+          "promptBn": "শূন্যস্থানে ঠিক শব্দ বসাও।",
+          "options": ["night", "morning", "bye", "name"],
+          "correctIndex": 1,
+          "hint": "ক্লাস সকালে, তাই Good morning। night রাতের জন্য, bye বিদায়ে, name মানে নাম।"
+        },
+        {
+          "type": "FILL_GAP",
+          "skill": "am-is-are",
+          "promptEn": "I ___ your teacher.",
+          "promptBn": "শূন্যস্থানে ঠিক শব্দ বসাও।",
+          "options": ["is", "are", "be", "am"],
+          "correctIndex": 3,
+          "hint": "I-এর পরে সবসময় am।"
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "skill": "am-is-are",
+          "promptEn": "Mrs. Rahman are our teacher.",
+          "promptBn": "ভুল ধরো: এখানে ভুল শব্দটা কোনটা?",
+          "options": ["Mrs. Rahman", "are", "our", "teacher"],
+          "correctIndex": 1,
+          "hint": "রহমান ম্যাডাম একজন (she), তাই is হবে। are লাগে we/you/they-এর সঙ্গে।"
+        }
+      ],
+      "orderTasks": [
+        {
+          "skill": "am-is-are",
+          "promptBn": "আমি তোমাদের শিক্ষক।",
+          "en": "I am your teacher.",
+          "hint": "I + am + your teacher। \"তোমাদের\" = your, আর বাংলায় না থাকলেও ইংরেজিতে am লাগে।"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "titleEn": "Hello (3/3): Sohel, the New Boy",
+      "titleBn": "হ্যালো (৩/৩): নতুন ছেলে সোহেল",
+      "requiresLogin": false,
+      "sentences": [
+        {
+          "en": "A new boy stands at the door.\nআ নিউ বয় স্ট্যান্ডস অ্যাট দ্য ডোর।",
+          "bn": "দরজায় একটা নতুন ছেলে দাঁড়িয়ে আছে।"
+        },
+        {
+          "en": "\"Hello! What is your name?\" asks Rafi.\nহ্যালো! হোয়াট ইজ ইয়োর নেইম? আস্কস রাফি।",
+          "bn": "রাফি জিজ্ঞেস করে, \"হ্যালো! তোমার নাম কী?\""
+        },
+        {
+          "en": "\"My name is Sohel,\" says the boy.\nমাই নেইম ইজ সোহেল, সেজ দ্য বয়।",
+          "bn": "ছেলেটি বলে, \"আমার নাম সোহেল।\""
+        },
+        {
+          "en": "\"Welcome to our class, Sohel!\" says Tumpa.\nওয়েলকাম টু আওয়ার ক্লাস, সোহেল! সেজ টুম্পা।",
+          "bn": "টুম্পা বলে, \"আমাদের ক্লাসে স্বাগতম, সোহেল!\""
+        },
+        {
+          "en": "Now Rafi, Tumpa and Sohel are friends.\nনাউ রাফি, টুম্পা অ্যান্ড সোহেল আর ফ্রেন্ডস।",
+          "bn": "এখন রাফি, টুম্পা আর সোহেল বন্ধু।"
+        }
+      ],
+      "words": [
+        {
+          "word": "new",
+          "meaningBn": "নতুন",
+          "pronunciationBn": "নিউ",
+          "exampleEn": "He is a new boy.",
+          "exampleBn": "সে একটা নতুন ছেলে।"
+        },
+        {
+          "word": "boy",
+          "meaningBn": "ছেলে",
+          "pronunciationBn": "বয়",
+          "exampleEn": "The boy says hello.",
+          "exampleBn": "ছেলেটি হ্যালো বলে।"
+        },
+        {
+          "word": "welcome",
+          "meaningBn": "স্বাগতম",
+          "pronunciationBn": "ওয়েলকাম",
+          "exampleEn": "Welcome to our class!",
+          "exampleBn": "আমাদের ক্লাসে স্বাগতম!"
+        },
+        {
+          "word": "friend",
+          "meaningBn": "বন্ধু",
+          "pronunciationBn": "ফ্রেন্ড",
+          "exampleEn": "Tumpa is my friend.",
+          "exampleBn": "টুম্পা আমার বন্ধু।"
+        }
+      ],
+      "notes": [
+        {
+          "kind": "GRAMMAR",
+          "titleBn": "নাম জিজ্ঞেস করা",
+          "titleEn": "Asking someone's name",
+          "bodyBn": "কারও নাম জানতে বলো What is your name? উত্তর দাও My name is + নাম। নিজের জিনিসে my (আমার), অন্যের জিনিসে your (তোমার)।",
+          "exampleEn": "What is your name? My name is Sohel."
+        }
+      ],
+      "questions": [
+        {
+          "type": "MULTIPLE_CHOICE",
+          "skill": "comprehension",
+          "promptEn": "Who is the new boy?",
+          "promptBn": "নতুন ছেলেটি কে?",
+          "options": ["Rafi", "Tumpa", "Mrs. Rahman", "Sohel"],
+          "correctIndex": 3,
+          "hint": "গল্পের ৩ নম্বর বাক্যে ছেলেটি বলে \"My name is Sohel\"।"
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "skill": "greetings",
+          "promptEn": "What do you say to a new friend in your class?",
+          "promptBn": "ক্লাসে নতুন কাউকে কী বলবে?",
+          "options": ["Goodbye!", "Welcome!", "Good night!", "Sorry!"],
+          "correctIndex": 1,
+          "hint": "Welcome = স্বাগতম। Goodbye বিদায়ে, Good night রাতে, Sorry দুঃখ প্রকাশে।"
+        },
+        {
+          "type": "FILL_GAP",
+          "skill": "my-your",
+          "promptEn": "What is ___ name?",
+          "promptBn": "শূন্যস্থানে ঠিক শব্দ বসাও।",
+          "options": ["your", "you", "my", "I"],
+          "correctIndex": 0,
+          "hint": "অন্যের নাম জানতে \"তোমার নাম\" = your name। you = তুমি, my = আমার, I = আমি।"
+        },
+        {
+          "type": "FILL_GAP",
+          "skill": "am-is-are",
+          "promptEn": "Rafi, Tumpa and Sohel ___ friends.",
+          "promptBn": "শূন্যস্থানে ঠিক শব্দ বসাও।",
+          "options": ["is", "am", "are", "be"],
+          "correctIndex": 2,
+          "hint": "তিনজন মানে they, তাই are। is একজনের জন্য, am শুধু I-এর সঙ্গে।"
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "skill": "he-she",
+          "promptEn": "Sohel is a new boy. She is in our class.",
+          "promptBn": "ভুল ধরো: এখানে ভুল শব্দটা কোনটা?",
+          "options": ["Sohel", "new", "class", "She"],
+          "correctIndex": 3,
+          "hint": "সোহেল ছেলে, তাই He হবে। ছেলের জন্য He, মেয়ের জন্য She।"
+        }
+      ],
+      "orderTasks": [
+        {
+          "skill": "questions",
+          "promptBn": "তোমার নাম কী?",
+          "en": "What is your name?",
+          "hint": "প্রশ্নে What আগে, তারপর is, শেষে your name। বাংলায় \"কী\" শেষে বসে, ইংরেজিতে What শুরুতে।"
+        }
+      ]
+    }
+  ]
+}
